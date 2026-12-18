@@ -4,275 +4,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Arti Jadhav | Cybersecurity Portfolio | SOC Analysis, VAPT, AI Security">
 <title>Arti Jadhav | Cybersecurity Portfolio</title>
+<meta name="description" content="Arti Jadhav - Cybersecurity Portfolio">
 
 <style>
-:root {
-  --bg:#0b0615;
-  --panel:#150d23;
-  --purple:#bd65f5;
-  --muted:#b9acc9;
-  --border:#39204f;
-  --white:#f5edff;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#090410;
+ --surface:#10091c;
+ --card:#130c20;
+ --purple:#b63cff;
+ --pink:#e16aff;
+ --lavender:#d8a6ff;
+ --text:#fffaff;
+ --muted:#b7a9c5;
+ --border:rgba(191,105,255,.19);
 }
 
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-
 body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  line-height:1.7;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ line-height:1.7;
+ overflow-x:hidden;
 }
+a{color:inherit;text-decoration:none}
+::selection{background:#a53cdd;color:white}
 
-a{color:inherit}
-
+/* NAVIGATION */
 nav{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(11,6,21,.96);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--border);
-  padding:16px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
+ position:sticky;top:0;z-index:100;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:17px 7%;
+ background:rgba(9,4,16,.88);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--border);
 }
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--pink)}
+nav a{font-size:12px;color:#d9cbe7;margin-left:19px;transition:.3s}
+nav a:hover{color:var(--pink)}
 
-.logo{font-size:23px;font-weight:bold;color:var(--purple)}
-
-nav a{
-  text-decoration:none;
-  font-size:13px;
-  margin:7px;
-  color:#d5c5e7;
-}
-
-nav a:hover{color:#d99aff}
-
+/* HERO */
 .hero{
-  min-height:590px;
-  padding:100px 10%;
-  display:flex;
-  align-items:center;
-  background:
-    radial-gradient(ellipse at 85% 45%,#57208066,transparent 45%),
-    linear-gradient(120deg,#0b0615,#160b27);
-  border-bottom:1px solid var(--border);
+ min-height:620px;
+ padding:100px 9%;
+ display:flex;align-items:center;
+ position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 78% 50%,rgba(149,42,230,.25),transparent 40%),
+ radial-gradient(ellipse at 10% 10%,rgba(98,28,150,.2),transparent 40%),
+ linear-gradient(120deg,#0a0412,#160a25 55%,#0b0514);
 }
-
-.hero-content{max-width:780px}
-
+.hero:before{
+ content:"";
+ position:absolute;width:420px;height:420px;
+ right:8%;top:15%;
+ border:1px solid #b64cff22;border-radius:50%;
+ box-shadow:0 0 80px #a53ce522,inset 0 0 80px #a53ce511;
+}
+.hero:after{
+ content:"✧";position:absolute;
+ right:20%;top:22%;font-size:250px;
+ color:#c65bff;opacity:.13;
+}
+.hero-content{position:relative;z-index:2;max-width:760px}
 .tag{
-  color:#cf83ff;
-  letter-spacing:3px;
-  font-size:13px;
+ display:inline-block;
+ color:#e0a4ff;font-size:11px;letter-spacing:3px;
+ border:1px solid #a74ad755;
+ padding:8px 15px;border-radius:30px;
+ background:#a74ad711;
 }
-
 .hero h1{
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.2;
-  margin:20px 0;
+ font-size:clamp(44px,7vw,78px);
+ line-height:1.13;letter-spacing:-3px;margin:25px 0 15px;
 }
-
-.hero h1 span,.green{color:#cf83ff}
-
-.hero h2{
-  font-size:23px;
-  font-weight:normal;
-  color:#d5c5e7;
+.hero h1 span{
+ background:linear-gradient(100deg,#c76aff,#f0b5ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-
-.hero p{
-  color:var(--muted);
-  max-width:650px;
-  margin:20px 0;
-}
+.hero h2{font-size:20px;font-weight:500;color:#e0c9f3}
+.hero p{color:var(--muted);max-width:620px;margin:20px 0 27px;font-size:14px}
 
 .btn{
-  display:inline-block;
-  padding:12px 23px;
-  background:linear-gradient(110deg,#9b35d4,#d178fa);
-  color:white;
-  border-radius:7px;
-  text-decoration:none;
-  font-weight:bold;
-  margin:7px 7px 0 0;
-  transition:.3s;
-  box-shadow:0 0 18px #a13be533;
+ display:inline-block;padding:13px 24px;border-radius:8px;
+ background:linear-gradient(110deg,#9230d1,#d15bff);
+ color:white;font-size:13px;font-weight:700;
+ margin:5px 8px 5px 0;
+ box-shadow:0 5px 25px #a13be544;
+ transition:.3s;
 }
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 30px #c45bff77}
+.btn.outline{background:transparent;border:1px solid #bb65ee;color:#e2b2ff;box-shadow:none}
 
-.btn:hover{
-  transform:translateY(-4px);
-  box-shadow:0 0 24px #b64cff66;
-}
+/* SECTIONS */
+section{padding:85px 9%;scroll-margin-top:75px}
+.alt{background:#0e0718}
+.heading{font-size:31px;letter-spacing:-1px;margin-bottom:18px}
+.heading span{color:#d080ff}
+.intro{color:var(--muted);max-width:800px;margin-bottom:30px;font-size:14px}
 
-.btn.outline{
-  background:transparent;
-  color:#d18aff;
-  border:1px solid #a94de0;
-  box-shadow:none;
-}
-
-section{
-  padding:75px 9%;
-  scroll-margin-top:75px;
-}
-
-.heading{
-  font-size:32px;
-  margin-bottom:30px;
-}
-
-.heading span{color:#cf83ff}
-
-.intro{
-  color:var(--muted);
-  max-width:800px;
-  margin-bottom:25px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
-  gap:20px;
-}
-
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}
 .card{
-  background:linear-gradient(145deg,#1b1029,#100a1b);
-  border:1px solid #38204c;
-  padding:24px;
-  border-radius:12px;
-  transition:.3s;
-  box-shadow:0 8px 25px #00000030;
+ position:relative;
+ background:linear-gradient(145deg,rgba(35,18,52,.85),rgba(16,9,27,.96));
+ border:1px solid var(--border);
+ padding:26px;border-radius:15px;
+ transition:.35s;
+ overflow:hidden;
 }
-
+.card:before{
+ content:"";position:absolute;top:0;left:0;width:100%;height:2px;
+ background:linear-gradient(90deg,transparent,#bd5bfa,transparent);
+ opacity:.7;
+}
 .card:hover{
-  border-color:#b75af0;
-  transform:translateY(-5px);
-  box-shadow:0 10px 30px #a23be522;
+ transform:translateY(-7px);
+ border-color:#bd60f5;
+ box-shadow:0 12px 40px #a53ce525;
+ background:linear-gradient(145deg,#28123c,#130b20);
 }
-
-.card h3{
-  color:#d28aff;
-  margin-bottom:10px;
-  font-size:19px;
-}
-
-.card p{
-  color:var(--muted);
-  font-size:14px;
-}
-
-.card a{
-  color:#d28aff;
-  text-decoration:none;
-  display:inline-block;
-  margin-top:14px;
-  font-size:14px;
-}
-
-.card a:hover{text-decoration:underline}
-
-.tag-list{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:15px;
-}
-
+.card h3{color:#dda1ff;font-size:18px;margin-bottom:12px}
+.card p{font-size:13px;color:var(--muted)}
+.card a{display:inline-block;color:#d38aff;margin-top:15px;font-size:13px}
+.card a:hover{color:white}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
 .pill{
-  background:#28143b;
-  border:1px solid #573174;
-  color:#e3c4fa;
-  padding:5px 11px;
-  border-radius:20px;
-  font-size:12px;
+ padding:5px 11px;border-radius:20px;
+ font-size:11px;color:#e6caff;
+ background:#37194e;border:1px solid #75409a;
 }
 
-.timeline{
-  border-left:2px solid #b75af0;
-  margin-left:10px;
-  padding-left:25px;
-}
-
-.timeline-item{
-  position:relative;
-  margin-bottom:30px;
-}
-
+/* EXPERIENCE */
+.timeline{border-left:2px solid #a64bdb;margin:25px 0 0 10px;padding-left:27px}
+.timeline-item{position:relative;margin-bottom:35px}
 .timeline-item:before{
-  content:"";
-  position:absolute;
-  left:-33px;
-  top:8px;
-  width:13px;
-  height:13px;
-  background:#c66bff;
-  border-radius:50%;
-  box-shadow:0 0 12px #c66bff;
+ content:"";position:absolute;left:-35px;top:9px;
+ width:13px;height:13px;background:#d16bff;
+ border-radius:50%;box-shadow:0 0 15px #c34cff;
 }
+.timeline-item h3{color:#dc9bff;font-size:19px}
+.timeline-item strong{font-size:14px}
+.timeline-item p{color:var(--muted);font-size:13px}
+.status{display:inline-block;margin-top:7px;color:#d99aff;font-size:11px;font-weight:700}
 
-.timeline-item h3{color:#d28aff}
-
-.timeline-item p{
-  color:var(--muted);
-  font-size:14px;
-}
-
-.status{
-  color:#d28aff;
-  font-size:12px;
-  font-weight:bold;
-}
-
-.alt{background:#0e0819}
-
-.education-card{margin-bottom:15px}
-
+/* CONTACT */
 .contact{
-  text-align:center;
-  background:#10091b;
+ text-align:center;
+ background:radial-gradient(ellipse at center,#36134d 0%,#160a24 38%,#0b0612 80%);
 }
-
-.contact p{color:var(--muted)}
-
+.contact p{color:var(--muted);font-size:14px}
 .socials{margin:25px 0}
-
 .socials a{
-  display:inline-block;
-  margin:7px;
-  padding:10px 18px;
-  border:1px solid #583274;
-  border-radius:6px;
-  color:#d28aff;
-  text-decoration:none;
-  transition:.3s;
+ display:inline-block;margin:6px;padding:10px 17px;
+ border:1px solid #75439a;border-radius:7px;
+ color:#dfb2ff;font-size:13px;transition:.3s;
 }
-
-.socials a:hover{
-  background:linear-gradient(110deg,#9b35d4,#d178fa);
-  color:white;
-}
+.socials a:hover{background:#a13cce;color:white;box-shadow:0 0 20px #b84cff55}
 
 footer{
-  padding:25px;
-  text-align:center;
-  color:#91a599;
-  border-top:1px solid #39204f;
+ padding:25px;text-align:center;color:#9b8aa9;
+ border-top:1px solid var(--border);font-size:12px;
 }
+footer span{color:#d58aff}
 
-footer span{color:#d28aff}
-
-@media(max-width:650px){
-  nav{justify-content:center}
-  nav div:last-child{text-align:center}
-  nav a{display:inline-block;margin:5px}
-  .hero{padding:75px 7%;min-height:500px}
-  section{padding:55px 7%}
+@media(max-width:700px){
+ nav{justify-content:center;gap:10px}
+ nav div:last-child{text-align:center}
+ nav a{display:inline-block;margin:6px}
+ .hero{padding:80px 7%;min-height:530px}
+ .hero:before{right:-200px}
+ .hero:after{right:0;font-size:150px}
+ section{padding:60px 7%}
+ .heading{font-size:27px}
 }
 </style>
 </head>
@@ -280,360 +188,150 @@ footer span{color:#d28aff}
 <body>
 
 <nav>
-  <div class="logo">ARTI<span>.</span>JADHAV</div>
-  <div>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#certifications">Certifications</a>
-    <a href="#contact">Contact</a>
-  </div>
+ <div class="logo">ARTI<span>.</span>JADHAV</div>
+ <div>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#contact">Contact</a>
+ </div>
 </nav>
 
-<!-- HOME -->
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">CYBERSECURITY • SOC • VAPT • AI SECURITY</div>
-    <h1>Hi, I'm <span>Arti Jadhav</span></h1>
-    <h2>Cybersecurity Student | Aspiring Security Professional</h2>
-    <p>
-      Exploring the world of cybersecurity through hands-on projects,
-      security testing, CTF challenges and practical learning.
-      Interested in SOC operations, vulnerability assessment,
-      threat detection and AI security.
-    </p>
-    <a href="#projects" class="btn">Explore Projects →</a>
-    <a href="https://www.linkedin.com/in/arti-jadhav03/"
-       target="_blank" class="btn outline">Connect with Me</a>
-  </div>
+ <div class="hero-content">
+  <div class="tag">CYBERSECURITY • SOC • VAPT • AI SECURITY</div>
+  <h1>Hi, I'm <span>Arti Jadhav</span></h1>
+  <h2>Cybersecurity Student | Aspiring Security Professional</h2>
+  <p>Exploring cybersecurity through hands-on projects, security testing, CTF challenges and practical learning. Interested in SOC operations, vulnerability assessment, threat detection and AI security.</p>
+  <a href="#projects" class="btn">Explore Projects →</a>
+  <a href="https://www.linkedin.com/in/arti-jadhav03/" target="_blank" class="btn outline">Connect with Me</a>
+ </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about">
-  <h2 class="heading">01. <span>About Me</span></h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Who Am I?</h3>
-      <p>
-        I am a Computer Science Engineering student specializing
-        in Cyber Security. I am passionate about ethical hacking,
-        vulnerability assessment, network security, SOC analysis
-        and artificial intelligence security.
-      </p>
-    </div>
-    <div class="card">
-      <h3>Career Interests</h3>
-      <p>
-        Security Operations Centre (SOC), Blue Team Operations,
-        Vulnerability Assessment and Penetration Testing,
-        Incident Response and Security Automation.
-      </p>
-    </div>
+ <h2 class="heading">01. <span>About Me</span></h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Who Am I?</h3>
+   <p>I am a Computer Science Engineering student specializing in Cyber Security. I am passionate about ethical hacking, vulnerability assessment, network security, SOC analysis and artificial intelligence security.</p>
   </div>
+  <div class="card">
+   <h3>Career Interests</h3>
+   <p>Security Operations Centre (SOC), Blue Team Operations, Vulnerability Assessment and Penetration Testing, Incident Response and Security Automation.</p>
+  </div>
+ </div>
 </section>
 
-<!-- SKILLS -->
 <section class="alt" id="skills">
-  <h2 class="heading">02. <span>Technical Skills</span></h2>
-  <p class="intro">Technologies, tools and security concepts I have explored through learning and practical work.</p>
-
-  <div class="grid">
-    <div class="card">
-      <h3>Security Operations</h3>
-      <div class="tag-list">
-        <span class="pill">Log Analysis</span>
-        <span class="pill">Threat Detection</span>
-        <span class="pill">Incident Response</span>
-        <span class="pill">Vulnerability Triage</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Security Testing</h3>
-      <div class="tag-list">
-        <span class="pill">VAPT</span>
-        <span class="pill">OWASP Top 10</span>
-        <span class="pill">Web Security</span>
-        <span class="pill">API Testing</span>
-        <span class="pill">SQL Injection Concepts</span>
-        <span class="pill">XSS Concepts</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Tools & Platforms</h3>
-      <div class="tag-list">
-        <span class="pill">Kali Linux</span>
-        <span class="pill">Burp Suite</span>
-        <span class="pill">Nmap</span>
-        <span class="pill">Wireshark</span>
-        <span class="pill">Metasploit</span>
-        <span class="pill">Splunk</span>
-        <span class="pill">Postman</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Programming & Systems</h3>
-      <div class="tag-list">
-        <span class="pill">Python</span>
-        <span class="pill">Bash</span>
-        <span class="pill">SQL</span>
-        <span class="pill">Java</span>
-        <span class="pill">C</span>
-        <span class="pill">Linux</span>
-        <span class="pill">Windows</span>
-        <span class="pill">TCP/IP</span>
-      </div>
-    </div>
-  </div>
+ <h2 class="heading">02. <span>Technical Skills</span></h2>
+ <p class="intro">Technologies, tools and security concepts explored through learning and practical work.</p>
+ <div class="grid">
+  <div class="card"><h3>Security Operations</h3><div class="tag-list"><span class="pill">Log Analysis</span><span class="pill">Threat Detection</span><span class="pill">Incident Response</span><span class="pill">Vulnerability Triage</span></div></div>
+  <div class="card"><h3>Security Testing</h3><div class="tag-list"><span class="pill">VAPT</span><span class="pill">OWASP Top 10</span><span class="pill">Web Security</span><span class="pill">API Testing</span><span class="pill">SQL Injection Concepts</span><span class="pill">XSS Concepts</span></div></div>
+  <div class="card"><h3>Tools & Platforms</h3><div class="tag-list"><span class="pill">Kali Linux</span><span class="pill">Burp Suite</span><span class="pill">Nmap</span><span class="pill">Wireshark</span><span class="pill">Metasploit</span><span class="pill">Splunk</span><span class="pill">Postman</span></div></div>
+  <div class="card"><h3>Programming & Systems</h3><div class="tag-list"><span class="pill">Python</span><span class="pill">Bash</span><span class="pill">SQL</span><span class="pill">Java</span><span class="pill">C</span><span class="pill">Linux</span><span class="pill">Windows</span><span class="pill">TCP/IP</span></div></div>
+ </div>
 </section>
 
-<!-- EXPERIENCE -->
 <section id="experience">
-  <h2 class="heading">03. <span>Internship Experience</span></h2>
-  <p class="intro">Cybersecurity internships and practical industry learning experiences.</p>
-
-  <div class="timeline">
-
-    <div class="timeline-item">
-      <h3>Infotact Solutions</h3>
-      <strong>Cyber Security Intern</strong>
-      <p>Current internship</p>
-      <span class="status">● ONGOING</span>
-    </div>
-
-    <div class="timeline-item">
-      <h3>Elevance Skills</h3>
-      <strong>Cyber Security Intern</strong>
-      <p>Completed internship involving practical cybersecurity learning.</p>
-      <span class="status">✓ COMPLETED</span>
-    </div>
-
-    <div class="timeline-item">
-      <h3>Thiranex</h3>
-      <strong>Cyber Security Intern</strong>
-      <p>July 2026 – August 2026</p>
-      <p>Practical cybersecurity activities involving vulnerability assessment and security testing.</p>
-      <span class="status">✓ COMPLETED</span>
-    </div>
-
-    <div class="timeline-item">
-      <h3>DVVS Edutech Pvt. Ltd.</h3>
-      <strong>Cyber Security Intern</strong>
-      <p>June 2025 – August 2025</p>
-      <p>Completed 5+ cybersecurity projects and 10+ hands-on labs involving network security, vulnerability assessment and ethical hacking concepts.</p>
-      <span class="status">✓ COMPLETED</span>
-    </div>
-
-  </div>
+ <h2 class="heading">03. <span>Internship Experience</span></h2>
+ <p class="intro">Cybersecurity internships and practical industry learning experiences.</p>
+ <div class="timeline">
+  <div class="timeline-item"><h3>Infotact Solutions</h3><strong>Cyber Security Intern</strong><p>Current internship</p><span class="status">● ONGOING</span></div>
+  <div class="timeline-item"><h3>Elevance Skills</h3><strong>Cyber Security Intern</strong><p>Completed internship involving practical cybersecurity learning.</p><span class="status">✓ COMPLETED</span></div>
+  <div class="timeline-item"><h3>Thiranex</h3><strong>Cyber Security Intern</strong><p>July 2026 – August 2026</p><p>Practical cybersecurity activities involving vulnerability assessment and security testing.</p><span class="status">✓ COMPLETED</span></div>
+  <div class="timeline-item"><h3>DVVS Edutech Pvt. Ltd.</h3><strong>Cyber Security Intern</strong><p>June 2025 – August 2025</p><p>Completed 5+ cybersecurity projects and 10+ hands-on labs involving network security, vulnerability assessment and ethical hacking concepts.</p><span class="status">✓ COMPLETED</span></div>
+ </div>
 </section>
 
-<!-- PROJECTS -->
 <section class="alt" id="projects">
-  <h2 class="heading">04. <span>Featured Projects</span></h2>
-  <p class="intro">Cybersecurity projects, practical labs and security research.</p>
+ <h2 class="heading">04. <span>Featured Projects</span></h2>
+ <p class="intro">Cybersecurity projects, practical labs and security research.</p>
+ <div class="grid">
+  <div class="card"><h3>🧠 NeuroFence</h3><p>LLM Weight Poisoning & Backdoor Scanner. Model forensics project focused on secure local model inspection, activation tracking, adversarial prompt testing and anomaly analysis.</p><div class="tag-list"><span class="pill">Python</span><span class="pill">PyTorch</span><span class="pill">AI Security</span><span class="pill">Safetensors</span></div><a href="https://github.com/artij07/NEUROFENCE-LLM-Weight-Poisoning-Backdoor-Scanner" target="_blank">GitHub →</a></div>
 
-  <div class="grid">
+  <div class="card"><h3>📡 AetherHound</h3><p>Air-Gapped RF & Acoustic Covert Channel Detector. Identifies suspicious radio-frequency and acoustic signal patterns through a SOC-style monitoring dashboard.</p><div class="tag-list"><span class="pill">Python</span><span class="pill">RF Monitoring</span><span class="pill">Acoustic Analysis</span></div><a href="https://github.com/artij07/Air-Gapped-RF-Acoustic-Covert-Channel-Detector" target="_blank">GitHub →</a></div>
 
-    <div class="card">
-      <h3>🧠 NeuroFence</h3>
-      <p>LLM Weight Poisoning & Backdoor Scanner. A model-forensics project focused on secure local model inspection, activation tracking, adversarial prompt testing and anomaly analysis.</p>
-      <div class="tag-list">
-        <span class="pill">Python</span>
-        <span class="pill">PyTorch</span>
-        <span class="pill">AI Security</span>
-        <span class="pill">Safetensors</span>
-      </div>
-      <a href="https://github.com/artij07/NEUROFENCE-LLM-Weight-Poisoning-Backdoor-Scanner" target="_blank">GitHub →</a>
-    </div>
+  <div class="card"><h3>🛡️ SentinelX</h3><p>Security Operations & Threat Monitoring Dashboard concept, designed around security event visibility, alert summaries and investigation workflows.</p><div class="tag-list"><span class="pill">SOC</span><span class="pill">Monitoring</span><span class="pill">Dashboard</span></div></div>
 
-    <div class="card">
-      <h3>📡 AetherHound</h3>
-      <p>Air-Gapped RF & Acoustic Covert Channel Detector. Focuses on identifying suspicious radio-frequency and acoustic signal patterns through a SOC-style monitoring dashboard.</p>
-      <div class="tag-list">
-        <span class="pill">Python</span>
-        <span class="pill">RF Monitoring</span>
-        <span class="pill">Acoustic Analysis</span>
-      </div>
-      <a href="https://github.com/artij07/Air-Gapped-RF-Acoustic-Covert-Channel-Detector" target="_blank">GitHub →</a>
-    </div>
+  <div class="card"><h3>🔍 Web & API Vulnerability Assessment</h3><p>Authorized lab-based testing using Burp Suite and Postman, exploring request interception, parameter analysis, authentication and access-control weaknesses.</p><div class="tag-list"><span class="pill">Burp Suite</span><span class="pill">Postman</span><span class="pill">OWASP</span></div></div>
 
-    <div class="card">
-      <h3>🛡️ SentinelX</h3>
-      <p>Security Operations & Threat Monitoring Dashboard concept, designed around security event visibility, alert summaries and investigation workflows.</p>
-      <div class="tag-list">
-        <span class="pill">SOC</span>
-        <span class="pill">Monitoring</span>
-        <span class="pill">Dashboard</span>
-      </div>
-    </div>
+  <div class="card"><h3>🎣 SmartPhishing_URL</h3><p>Python-based phishing URL detection project exploring URL features, suspicious domain patterns and machine-learning classification.</p><div class="tag-list"><span class="pill">Python</span><span class="pill">Machine Learning</span><span class="pill">Phishing Detection</span></div></div>
 
-    <div class="card">
-      <h3>🔍 Web & API Vulnerability Assessment</h3>
-      <p>Authorized lab-based testing using Burp Suite and Postman, exploring request interception, parameter analysis, authentication and access-control weaknesses.</p>
-      <div class="tag-list">
-        <span class="pill">Burp Suite</span>
-        <span class="pill">Postman</span>
-        <span class="pill">OWASP</span>
-      </div>
-    </div>
+  <div class="card"><h3>🌐 Network Traffic Analysis</h3><p>Practical network investigation lab exploring TCP/IP communication, packet analysis and suspicious-activity indicators.</p><div class="tag-list"><span class="pill">Wireshark</span><span class="pill">Nmap</span><span class="pill">Networking</span></div></div>
 
-    <div class="card">
-      <h3>🎣 SmartPhishing_URL</h3>
-      <p>Python-based phishing URL detection project exploring URL features, suspicious domain patterns and machine-learning classification.</p>
-      <div class="tag-list">
-        <span class="pill">Python</span>
-        <span class="pill">Machine Learning</span>
-        <span class="pill">Phishing Detection</span>
-      </div>
-    </div>
+  <div class="card"><h3>🔐 ShadowVault</h3><p>Hands-on web application security lab focused on exploring web vulnerabilities and security testing concepts.</p><div class="tag-list"><span class="pill">Web Security</span><span class="pill">VAPT</span></div></div>
 
-    <div class="card">
-      <h3>🌐 Network Traffic Analysis</h3>
-      <p>Practical network investigation lab exploring TCP/IP communication, packet analysis and suspicious-activity indicators.</p>
-      <div class="tag-list">
-        <span class="pill">Wireshark</span>
-        <span class="pill">Nmap</span>
-        <span class="pill">Networking</span>
-      </div>
-    </div>
+  <div class="card"><h3>🖥️ Cisco ACL Network Project</h3><p>Network simulation exploring standard and extended Access Control Lists for traffic filtering and access management.</p><div class="tag-list"><span class="pill">Cisco Packet Tracer</span><span class="pill">ACL</span></div></div>
 
-    <div class="card">
-      <h3>🔐 ShadowVault</h3>
-      <p>Hands-on web application security lab focused on exploring web vulnerabilities and security testing concepts.</p>
-      <div class="tag-list">
-        <span class="pill">Web Security</span>
-        <span class="pill">VAPT</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>🖥️ Cisco ACL Network Project</h3>
-      <p>Network simulation exploring standard and extended Access Control Lists for traffic filtering and access management.</p>
-      <div class="tag-list">
-        <span class="pill">Cisco Packet Tracer</span>
-        <span class="pill">ACL</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>🛰️ WHOIS Domain Reconnaissance</h3>
-      <p>Passive reconnaissance practice involving domain information gathering and basic investigation.</p>
-      <div class="tag-list">
-        <span class="pill">WHOIS</span>
-        <span class="pill">Reconnaissance</span>
-      </div>
-    </div>
-
-  </div>
+  <div class="card"><h3>🛰️ WHOIS Domain Reconnaissance</h3><p>Passive reconnaissance practice involving domain information gathering and basic investigation.</p><div class="tag-list"><span class="pill">WHOIS</span><span class="pill">Reconnaissance</span></div></div>
+ </div>
 </section>
 
-<!-- CERTIFICATIONS -->
 <section id="certifications">
-  <h2 class="heading">05. <span>Certifications & Courses</span></h2>
-  <p class="intro">Professional learning, cybersecurity courses and job simulations.</p>
-
-  <div class="grid">
-
-    <div class="card"><h3>🏅 LLM Security Expert</h3><p>Red Teamers – Certified LLM Security Expert.</p></div>
-    <div class="card"><h3>🌐 Networking Basics</h3><p>Cisco Networking Academy.</p></div>
-    <div class="card"><h3>🔐 Introduction to Cyber Security</h3><p>Cisco Networking Academy.</p></div>
-    <div class="card"><h3>📘 A Strategic Approach to Cybersecurity</h3><p>Coursera.</p></div>
-    <div class="card"><h3>🥈 Business Ethics – 88%</h3><p>NPTEL – Elite Silver.</p></div>
-    <div class="card"><h3>🛡️ Cybersecurity Foundations</h3><p>Hackviser – Certified Cybersecurity Foundations.</p></div>
-    <div class="card"><h3>💻 Cybersecurity Fundamentals</h3><p>IBM.</p></div>
-    <div class="card"><h3>🐍 Python</h3><p>freeCodeCamp.</p></div>
-    <div class="card"><h3>🐧 Linux Fundamentals</h3><p>Red Hat – Getting Started with Linux Fundamentals.</p></div>
-    <div class="card"><h3>🔎 Cybersecurity Job Simulation</h3><p>Telstra AU – Forage.</p></div>
-    <div class="card"><h3>🔎 Cyber Job Simulation</h3><p>Deloitte Australia – Forage.</p></div>
-    <div class="card"><h3>💡 Programming Basics</h3><p>Great Learning.</p></div>
-    <div class="card"><h3>🏆 Introduction to Red Team Operations Management</h3><p>Red Team Leaders.</p></div>
-    <div class="card"><h3>☁️ Cybersecurity Course</h3><p>CS50 Cybersecurity – SolarWinds CVE-2025-40551 learning.</p></div>
-
-  </div>
+ <h2 class="heading">05. <span>Certifications & Courses</span></h2>
+ <p class="intro">Professional learning, cybersecurity courses and job simulations.</p>
+ <div class="grid">
+  <div class="card"><h3>🏅 LLM Security Expert</h3><p>Red Teamers – Certified LLM Security Expert.</p></div>
+  <div class="card"><h3>🌐 Networking Basics</h3><p>Cisco Networking Academy.</p></div>
+  <div class="card"><h3>🔐 Introduction to Cyber Security</h3><p>Cisco Networking Academy.</p></div>
+  <div class="card"><h3>📘 A Strategic Approach to Cybersecurity</h3><p>Coursera.</p></div>
+  <div class="card"><h3>🥈 Business Ethics – 88%</h3><p>NPTEL – Elite Silver.</p></div>
+  <div class="card"><h3>🛡️ Cybersecurity Foundations</h3><p>Hackviser – Certified Cybersecurity Foundations.</p></div>
+  <div class="card"><h3>💻 Cybersecurity Fundamentals</h3><p>IBM.</p></div>
+  <div class="card"><h3>🐍 Python</h3><p>freeCodeCamp.</p></div>
+  <div class="card"><h3>🐧 Linux Fundamentals</h3><p>Red Hat – Getting Started with Linux Fundamentals.</p></div>
+  <div class="card"><h3>🔎 Cybersecurity Job Simulation</h3><p>Telstra AU – Forage.</p></div>
+  <div class="card"><h3>🔎 Cyber Job Simulation</h3><p>Deloitte Australia – Forage.</p></div>
+  <div class="card"><h3>💡 Programming Basics</h3><p>Great Learning.</p></div>
+  <div class="card"><h3>🏆 Introduction to Red Team Operations Management</h3><p>Red Team Leaders.</p></div>
+  <div class="card"><h3>☁️ Cybersecurity Course</h3><p>CS50 Cybersecurity – SolarWinds CVE-2025-40551 learning.</p></div>
+ </div>
 </section>
 
-<!-- ACHIEVEMENTS -->
 <section class="alt" id="achievements">
-  <h2 class="heading">06. <span>Achievements & Activities</span></h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>🏆 Police Hackathon</h3>
-      <p>Project Lead – collaborative cybersecurity project experience.</p>
-    </div>
-
-    <div class="card">
-      <h3>⚡ ThunderCipher</h3>
-      <p>CTF participation and hands-on cybersecurity problem solving.</p>
-    </div>
-
-    <div class="card">
-      <h3>🎯 TCS HackQuest</h3>
-      <p>Cybersecurity contest preparation and practical challenge solving.</p>
-    </div>
-
-    <div class="card">
-      <h3>🔬 TryHackMe</h3>
-      <p>Hands-on cybersecurity learning and practical security labs.</p>
-      <a href="https://tryhackme.com/p/artijadhav071" target="_blank">View Profile →</a>
-    </div>
-  </div>
+ <h2 class="heading">06. <span>Achievements & Activities</span></h2>
+ <div class="grid">
+  <div class="card"><h3>🏆 Police Hackathon</h3><p>Project Lead – collaborative cybersecurity project experience.</p></div>
+  <div class="card"><h3>⚡ ThunderCipher</h3><p>CTF participation and hands-on cybersecurity problem solving.</p></div>
+  <div class="card"><h3>🎯 TCS HackQuest</h3><p>Cybersecurity contest preparation and practical challenge solving.</p></div>
+  <div class="card"><h3>🔬 TryHackMe</h3><p>Hands-on cybersecurity learning and practical security labs.</p><a href="https://tryhackme.com/p/artijadhav071" target="_blank">View Profile →</a></div>
+ </div>
 </section>
 
-<!-- EDUCATION -->
 <section id="education">
-  <h2 class="heading">07. <span>Education</span></h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>B.E. / B.Tech – Computer Science Engineering</h3>
-      <p>Cyber Security | 2023–2027</p>
-      <p>Annasaheb Dange College of Engineering and Technology, Ashta</p>
-      <p class="green">CGPA: 8.27</p>
-    </div>
-
-    <div class="card">
-      <h3>Higher Secondary Certificate</h3>
-      <p>Laxmanrao Kirloskar Vidyamandir & Junior College, Palus</p>
-      <p>2022–2023 | 65.60%</p>
-    </div>
-
-    <div class="card">
-      <h3>Secondary School Certificate</h3>
-      <p>Laxmanrao Kirloskar Vidyamandir & Junior College, Palus</p>
-      <p>2020–2021 | 89.60%</p>
-    </div>
-  </div>
+ <h2 class="heading">07. <span>Education</span></h2>
+ <div class="grid">
+  <div class="card"><h3>B.E. / B.Tech – Computer Science Engineering</h3><p>Cyber Security | 2023–2027</p><p>Annasaheb Dange College of Engineering and Technology, Ashta</p><p style="color:#d58aff">CGPA: 8.27</p></div>
+  <div class="card"><h3>Higher Secondary Certificate</h3><p>Laxmanrao Kirloskar Vidyamandir & Junior College, Palus</p><p>2022–2023 | 65.60%</p></div>
+  <div class="card"><h3>Secondary School Certificate</h3><p>Laxmanrao Kirloskar Vidyamandir & Junior College, Palus</p><p>2020–2021 | 89.60%</p></div>
+ </div>
 </section>
 
-<!-- RESUME -->
 <section class="contact" id="resume">
-  <h2 class="heading"><span>My Resume</span></h2>
-  <p>Explore my academic background, technical skills and cybersecurity experience.</p>
-  <a href="Arti_Jadhav.pdf" class="btn" download>Download Resume ↓</a>
+ <h2 class="heading"><span>My Resume</span></h2>
+ <p>Explore my academic background, technical skills and cybersecurity experience.</p>
+ <a href="Arti_Jadhav.pdf" class="btn" download>Download Resume ↓</a>
 </section>
 
-<!-- CONTACT -->
 <section class="contact" id="contact">
-  <h2 class="heading"><span>Let's Connect</span></h2>
-  <p>Open to cybersecurity learning opportunities, internships and professional connections.</p>
-
-  <div class="socials">
-    <a href="https://github.com/artij07" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/arti-jadhav03/" target="_blank">LinkedIn</a>
-    <a href="https://medium.com/@artijadhav071" target="_blank">Medium</a>
-    <a href="https://tryhackme.com/p/artijadhav071" target="_blank">TryHackMe</a>
-    <a href="mailto:artisandipjadhav1412@gmail.com">Email Me</a>
-  </div>
+ <h2 class="heading"><span>Let's Connect</span></h2>
+ <p>Open to cybersecurity learning opportunities, internships and professional connections.</p>
+ <div class="socials">
+  <a href="https://github.com/artij07" target="_blank">GitHub</a>
+  <a href="https://www.linkedin.com/in/arti-jadhav03/" target="_blank">LinkedIn</a>
+  <a href="https://medium.com/@artijadhav071" target="_blank">Medium</a>
+  <a href="https://tryhackme.com/p/artijadhav071" target="_blank">TryHackMe</a>
+  <a href="mailto:artisandipjadhav1412@gmail.com">Email Me</a>
+ </div>
 </section>
 
 <footer>
-  <p>Designed & Built by <span>Arti Jadhav</span></p>
-  <p>Cybersecurity Portfolio © 2026 | Build Secure. Stay Secure.</p>
+ <p>Designed & Built by <span>Arti Jadhav</span></p>
+ <p>Cybersecurity Portfolio © 2026 | Build Secure. Stay Secure.</p>
 </footer>
 
 </body>
